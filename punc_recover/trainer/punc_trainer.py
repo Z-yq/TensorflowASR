@@ -1,5 +1,5 @@
 import tensorflow as tf
-import tensorflow.keras.mixed_precision.experimental as mixed_precision
+import tensorflow.keras.mixed_precision as mixed_precision
 from punc_recover.models.punc_transformer import PuncTransformer
 from punc_recover.trainer.base_trainers import BaseTrainer
 from utils.text_featurizers import TextFeaturizer
@@ -179,7 +179,7 @@ class PuncTrainer(BaseTrainer):
                                                       beta_2=self.opt_config['beta2'],
                                                       epsilon=self.opt_config['epsilon'])
             if self.is_mixed_precision:
-                self.optimizer = mixed_precision.LossScaleOptimizer(self.optimizer, "dynamic")
+                self.optimizer = mixed_precision.LossScaleOptimizer(self.optimizer, dynamic=True)
         self.set_progbar()
         self.max_to_keep = max_to_keep
 
