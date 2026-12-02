@@ -29,7 +29,7 @@ class Chunk_DataLoader(tf.keras.utils.Sequence):
         self.make_file_list(training)
         self.aug_ratio=self.augment_config['aug_ratio']
         if training:
-            self.augment = Augmentation(self.augment_config)
+            self.augment = Augmentation({k: v for k, v in self.augment_config.items() if k != 'aug_ratio'})
         else:
             self.augment = None
         self.init_text_to_vocab()

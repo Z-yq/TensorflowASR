@@ -1,7 +1,7 @@
 import logging
 import os
 import tensorflow as tf
-import tensorflow.keras.mixed_precision.experimental as mixed_precision
+import tensorflow.keras.mixed_precision as mixed_precision
 
 from asr.models.conformer_blocks import ConformerEncoder, StreamingConformerEncoder, CTCDecoder, Translator
 from asr.trainer.base_runners import BaseTrainer
@@ -221,7 +221,7 @@ class CTCTrainer(BaseTrainer):
             self.optimizer = tf.keras.optimizers.Adam(lr=self.opt_config['lr'],beta_1=self.opt_config['beta1'],
                                                       beta_2=self.opt_config['beta2'],epsilon=self.opt_config['epsilon'])
             if self.is_mixed_precision:
-                self.optimizer = mixed_precision.LossScaleOptimizer(self.optimizer, "dynamic")
+                self.optimizer = mixed_precision.LossScaleOptimizer(self.optimizer, dynamic=True)
         self.set_progbar()
         self.max_to_keep=max_to_keep
 

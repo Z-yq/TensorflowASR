@@ -77,7 +77,9 @@ class TextFeaturizer:
     def endid(self):
         return self.token_to_index['</S>']
 
-    def extract(self, tokens):
+    def extract(self, tokens, skip_unknown=False):
+        if skip_unknown:
+            tokens = [token for token in tokens if token in self.token_to_index]
         feats = [self.token_to_index[token] for token in tokens]
         return feats
 
