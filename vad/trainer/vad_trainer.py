@@ -54,7 +54,7 @@ class VADTrainer(BaseTrainer):
             g_out1, g_out2 = self.model(x,training=True)
             one, zero = self.mask_loss(vad_label, g_out1)
             sftf_loss = self.stft_loss.call(wav_label, g_out2)
-            train_loss = tf.nn.compute_average_loss( (one + zero) * 10. + sftf_loss,
+            train_loss = tf.nn.compute_average_loss( tf.reshape((one + zero) * 10. + sftf_loss, [1]),
                                                     global_batch_size=self.global_batch_size)
             if self.is_mixed_precision:
                 scaled_train_loss = self.optimizer.get_scaled_loss(train_loss)
