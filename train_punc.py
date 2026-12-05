@@ -38,6 +38,6 @@ if __name__ == '__main__':
     parse.add_argument('--model_config', type=str, default='./punc_recover/configs/punc_settings.yml',
                        help='the lm model config path')
     args = parse.parse_args()
-    punc_config = UserConfig(args.punc_config,args.punc_config)
+    punc_config = UserConfig(args.data_config, args.model_config)
     train=Punc_Trainer(punc_config)
     train.train()
