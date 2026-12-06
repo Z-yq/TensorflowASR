@@ -1,7 +1,7 @@
 import random
 import numpy as np
 import tensorflow as tf
-from keras.preprocessing.sequence import pad_sequences
+from tensorflow.keras.preprocessing.sequence import pad_sequences
 from keras_bert import Tokenizer, load_vocabulary, load_trained_model_from_checkpoint
 import logging
 from utils.text_featurizers import TextFeaturizer
@@ -11,8 +11,8 @@ import os
 class Punc_DataLoader():
     def __init__(self, config, training=True):
         self.train = training
-        self.init_all(config)
         self.running_config=config['running_config']
+        self.init_all(config)
         self.vocab_featurizer = TextFeaturizer(config['punc_vocab'])
         self.bd_featurizer = TextFeaturizer(config['punc_biaodian'])
         self.bd = self.bd_featurizer.vocab_array
